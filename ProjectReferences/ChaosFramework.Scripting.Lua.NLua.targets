@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <Import
+    Project="../SubmoduleReference.targets"
+    Condition=" '$(SubmoduleRefRegex_Prefix)' == '' "
+    />
+
+  <PropertyGroup Condition=" '$(SubmoduleRefRegex_Prefix)' != '' ">
+    <ChaosFramework_Scripting_Lua_NLua_Repo>ChaosFramework.Scripting.Lua.NLua</ChaosFramework_Scripting_Lua_NLua_Repo>
+    <ChaosFramework_Scripting_Lua_NLua_Regex>$(SubmoduleRefRegex_Prefix)$(ChaosFramework_Scripting_Lua_NLua_Repo)$(SubmoduleRefRegex_Suffix)</ChaosFramework_Scripting_Lua_NLua_Regex>
+    <ChaosFramework_Scripting_Lua_NLua_Path>$([System.Text.RegularExpressions.Regex]::Match('$(SubmoduleIndex)','$(ChaosFramework_Scripting_Lua_NLua_Regex)'))</ChaosFramework_Scripting_Lua_NLua_Path>
+    <ChaosFramework_Scripting_Lua_NLua_FullPath>$(SolutionDir)/$(ChaosFramework_Scripting_Lua_NLua_Path)/$(ChaosFramework_Scripting_Lua_NLua_Repo).csproj</ChaosFramework_Scripting_Lua_NLua_FullPath>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('$(ChaosFramework_Scripting_Lua_NLua_FullPath)')">
+    <ProjectReference Include="$(ChaosFramework_Scripting_Lua_NLua_FullPath)">
+      <Project>{D5B6902E-37CD-44DB-8AC5-BFAEEE663633}</Project>
+      <Name>$(ChaosFramework_Scripting_Lua_NLua_Repo)</Name>
+    </ProjectReference>
+  </ItemGroup>
+
+</Project>
