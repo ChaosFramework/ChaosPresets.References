@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <Import
+    Project="../SubmoduleReference.targets"
+    Condition=" '$(SubmoduleRefRegex_Prefix)' == '' "
+    />
+
+  <PropertyGroup Condition=" '$(SubmoduleRefRegex_Prefix)' != '' ">
+    <ChaosFramework_Physics_OpenGL_Repo>ChaosFramework.Physics.OpenGL</ChaosFramework_Physics_OpenGL_Repo>
+    <ChaosFramework_Physics_OpenGL_Regex>$(SubmoduleRefRegex_Prefix)$(ChaosFramework_Physics_OpenGL_Repo)$(SubmoduleRefRegex_Suffix)</ChaosFramework_Physics_OpenGL_Regex>
+    <ChaosFramework_Physics_OpenGL_Path>$([System.Text.RegularExpressions.Regex]::Match('$(SubmoduleIndex)','$(ChaosFramework_Physics_OpenGL_Regex)'))</ChaosFramework_Physics_OpenGL_Path>
+    <ChaosFramework_Physics_OpenGL_FullPath>$(SolutionDir)/$(ChaosFramework_Physics_OpenGL_Path)/$(ChaosFramework_Physics_OpenGL_Repo).csproj</ChaosFramework_Physics_OpenGL_FullPath>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('$(ChaosFramework_Physics_OpenGL_FullPath)')">
+    <ProjectReference Include="$(ChaosFramework_Physics_OpenGL_FullPath)">
+      <Project>{67AD630C-E0B8-4063-99B4-3A5C8208635C}</Project>
+      <Name>$(ChaosFramework_Physics_OpenGL_Repo)</Name>
+    </ProjectReference>
+  </ItemGroup>
+
+</Project>
