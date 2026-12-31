@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <Import
+    Project="../SubmoduleReference.targets"
+    Condition=" '$(SubmoduleRefRegex_Prefix)' == '' "
+    />
+
+  <PropertyGroup Condition=" '$(SubmoduleRefRegex_Prefix)' != '' ">
+    <ChaosFramework_Video_VLC_Repo>ChaosFramework.Video.VLC</ChaosFramework_Video_VLC_Repo>
+    <ChaosFramework_Video_VLC_Regex>$(SubmoduleRefRegex_Prefix)$(ChaosFramework_Video_VLC_Repo)$(SubmoduleRefRegex_Suffix)</ChaosFramework_Video_VLC_Regex>
+    <ChaosFramework_Video_VLC_Path>$([System.Text.RegularExpressions.Regex]::Match('$(SubmoduleIndex)','$(ChaosFramework_Video_VLC_Regex)'))</ChaosFramework_Video_VLC_Path>
+    <ChaosFramework_Video_VLC_FullPath>$(SolutionDir)/$(ChaosFramework_Video_VLC_Path)/$(ChaosFramework_Video_VLC_Repo).csproj</ChaosFramework_Video_VLC_FullPath>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('$(ChaosFramework_Video_VLC_FullPath)')">
+    <ProjectReference Include="$(ChaosFramework_Video_VLC_FullPath)">
+      <Project>{A9E16032-2423-4445-8C85-7909860B205E}</Project>
+      <Name>$(ChaosFramework_Video_VLC_Repo)</Name>
+    </ProjectReference>
+  </ItemGroup>
+
+</Project>
